@@ -9,54 +9,102 @@ buildFuture: false
 buildExpired: false
 enableGitInfo: false
 
-# PaperMod 主题参数
+# 搜索页需要的 JSON 索引输出
+outputs:
+  home: [HTML, RSS, JSON]
+
+# ── PaperMod 主题参数 ──
 params:
   env: production
   title: 我的博客
-  description: 用 Hugo 搭建的个人博客
+  description: 用 Hugo 搭建的个人博客，记录技术学习与生活点滴
   author: 博主
-  keywords: [博客, Hugo, 技术]
+  keywords: [博客, Hugo, 技术, 生活]
   # 显式提供 social，避免主题回退到已移除的 site.Social 字段
   social:
     twitter: ""
     facebook_admin: ""
-  showReadingTime: true
-  showShareButtons: true
-  showPostNavLinks: true
-  showBreadCrumbs: true
-  showCodeCopyButtons: true
-  showTOC: true
+
+  # 阅读体验
+  showReadingTime: true      # 阅读时长
+  showWordCount: true        # 字数统计
+  showShareButtons: true     # 分享按钮
+  showPostNavLinks: true     # 上下篇导航
+  showBreadCrumbs: true      # 面包屑
+  showCodeCopyButtons: true  # 代码复制
+  showTOC: true              # 文章目录
   TocOpen: false
-  showWordCount: true
-  hideCoverImgInListing: false
+  showFullTextinRSS: true    # RSS 输出全文
+  showAllPagesInArchive: true
+
+  # 外观
   dateFormat: "2006-01-02"
   comments: false
-  defaultTheme: auto
+  defaultTheme: auto         # 跟随系统
   disableThemeToggle: false
-  # 首页 profile 模式
-  homeInfoParams:
-    Title: "你好，欢迎来到我的博客"
-    Content: "这里记录我的技术学习与生活点滴。用 Markdown 写作，Hugo 生成静态页面。系统性的知识沉淀请看我的 [知识库](https://suixinhub.github.io/knowledge-base/)。"
-  socialIcons: []
+  disableScrollToTop: false
+  hideCoverImgInListing: false
 
-# 顶部导航
+  # ── 首页 Profile 模式（头像 + 简介 + 按钮）──
+  profileMode:
+    enabled: true
+    title: "你好，我是博主"
+    subtitle: "这里记录技术学习与生活点滴。系统性知识沉淀见 [知识库](https://suixinhub.github.io/knowledge-base/)"
+    imageUrl: "images/avatar.png"
+    imageWidth: 150
+    imageHeight: 150
+    imageTitle: 头像
+    buttons:
+      - name: 知识库
+        url: "https://suixinhub.github.io/knowledge-base/"
+      - name: GitHub
+        url: "https://github.com/suixinhub"
+
+  # 社交图标（显示在头像下方）
+  socialIcons:
+    - name: github
+      url: "https://github.com/suixinhub"
+    - name: rss
+      url: "index.xml"
+
+  # ── 搜索配置（Fuse.js 本地搜索）──
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    keys: ["title", "permalink", "summary", "content"]
+
+  # 文章列表显示封面图
+  cover:
+    linkFullImages: true
+
+# ── 顶部导航 ──
 menu:
   main:
     - name: 首页
       url: /
       weight: 10
-    - name: 归档
-      url: /archives/
+    - name: 分类
+      url: /categories/
       weight: 20
     - name: 标签
       url: /tags/
       weight: 30
+    - name: 归档
+      url: /archives/
+      weight: 40
+    - name: 搜索
+      url: /search/
+      weight: 50
     - name: 关于
       url: /about/
-      weight: 40
+      weight: 60
     - name: 知识库
       url: https://suixinhub.github.io/knowledge-base/
-      weight: 50
+      weight: 70
 
 markup:
   goldmark:
@@ -64,10 +112,11 @@ markup:
       unsafe: true
   highlight:
     noClasses: false
+    codeFences: true
+    guessSyntax: true
+    lineNos: false
+    style: monokai
 
 taxonomies:
   tag: tags
   category: categories
-
-outputs:
-  home: [HTML, RSS]

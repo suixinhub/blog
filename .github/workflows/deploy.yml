@@ -20,26 +20,28 @@ jobs:
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
-          fetch-depth: 0
 
-      - name: 安装 Hugo
-        uses: peaceiris/actions-hugo@v3
+      - name: 安装 pnpm
+        uses: pnpm/action-setup@v4
         with:
-          hugo-version: '0.171.1'
-          extended: true
+          version: 12
 
-      - name: 配置 GitHub Pages
-        uses: actions/configure-pages@v5
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
 
       - name: 构建站点
-        run: hugo --minify
+        run: pnpm exec astro build
 
       - name: 上传产物
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./public
+          path: ./dist
 
   deploy:
     environment:

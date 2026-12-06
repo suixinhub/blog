@@ -1,0 +1,73 @@
+baseURL: https://suixinhub.github.io/blog/
+locale: zh-CN
+title: 我的博客
+theme: PaperMod
+
+enableRobotsTXT: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+enableGitInfo: false
+
+# PaperMod 主题参数
+params:
+  env: production
+  title: 我的博客
+  description: 用 Hugo 搭建的个人博客
+  author: 博主
+  keywords: [博客, Hugo, 技术]
+  # 显式提供 social，避免主题回退到已移除的 site.Social 字段
+  social:
+    twitter: ""
+    facebook_admin: ""
+  showReadingTime: true
+  showShareButtons: true
+  showPostNavLinks: true
+  showBreadCrumbs: true
+  showCodeCopyButtons: true
+  showTOC: true
+  TocOpen: false
+  showWordCount: true
+  hideCoverImgInListing: false
+  dateFormat: "2006-01-02"
+  comments: false
+  defaultTheme: auto
+  disableThemeToggle: false
+  # 首页 profile 模式
+  homeInfoParams:
+    Title: "你好，欢迎来到我的博客"
+    Content: "这里记录我的技术学习与生活点滴。用 Markdown 写作，Hugo 生成静态页面。系统性的知识沉淀请看我的 [知识库](https://suixinhub.github.io/knowledge-base/)。"
+  socialIcons: []
+
+# 顶部导航
+menu:
+  main:
+    - name: 首页
+      url: /
+      weight: 10
+    - name: 归档
+      url: /archives/
+      weight: 20
+    - name: 标签
+      url: /tags/
+      weight: 30
+    - name: 关于
+      url: /about/
+      weight: 40
+    - name: 知识库
+      url: https://suixinhub.github.io/knowledge-base/
+      weight: 50
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+taxonomies:
+  tag: tags
+  category: categories
+
+outputs:
+  home: [HTML, RSS]

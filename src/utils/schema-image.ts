@@ -80,8 +80,11 @@ async function getLocalImageInfo(
 ): Promise<{ url: string; width: number; height: number } | null> {
 	const img = await loadLocalImage(src, basePath);
 	if (!img) return null;
+	// Astro 构建后的 img.src 已包含 base 前缀（如 /blog/_astro/x.png），
+	// 不能再套 url()，否则子路径部署会产生 /blog/blog/ 双重前缀导致 404。
+	const alreadyHasBase = img.src.startsWith(import.meta.env.BASE_URL || "/");
 	return {
-		url: new URL(url(img.src), base).toString(),
+		url: new URL(alreadyHasBase ? img.src : url(img.src), base).toString(),
 		width: img.width,
 		height: img.height,
 	};

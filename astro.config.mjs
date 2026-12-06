@@ -67,11 +67,15 @@ const adapter = process.env.CF_WORKERS
 		})
 	: undefined;
 
+// 站点基础路径（子路径部署），供 sitemap 过滤等需要剥离 base 的逻辑复用
+const BASE = "/blog/";
+const BASE_NO_SLASH = BASE.endsWith("/") ? BASE.slice(0, -1) : BASE;
+
 // https://astro.build/config
 export default defineConfig({
 	site: siteConfig.site_url,
 
-	base: "/blog/",
+	base: BASE,
 	trailingSlash: "always",
 
 	// 字体配置 - 只加载实际使用的字体，跳过未引用的以加快构建
@@ -240,7 +244,12 @@ export default defineConfig({
 			filter: (page) => {
 				// 根据页面开关配置过滤sitemap
 				const url = new URL(page);
-				const pathname = url.pathname;
+				// 站点部署在子路径（base="/blog/"）时，pathname 带 base 前缀，
+				// 下面的判断均为根路径写法，需先剥离 base 才能正确匹配。
+				let pathname = url.pathname;
+				if (BASE_NO_SLASH && pathname.startsWith(BASE_NO_SLASH)) {
+					pathname = pathname.slice(BASE_NO_SLASH.length) || "/";
+				}
 				if (pathname === "/dynamic/" && !siteConfig.pages.dynamic) {
 					return false;
 				}

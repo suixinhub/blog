@@ -118,7 +118,7 @@ const coverImage =
 
 // 作者个人页（/about/）绝对 URL，用于 author.url 指向唯一标识作者的页面
 const aboutUrl =
-	toAbsoluteUrl("/blog/about/", siteConfig.site_url) ?? siteConfig.site_url;
+	toAbsoluteUrl("/about/", siteConfig.site_url) ?? siteConfig.site_url;
 
 // 作者实体：与首页/about 的 Person 共用同一 @id（#person），author 用 @id 关联
 const authorAvatarUrl = await getAuthorAvatarUrl();
@@ -140,7 +140,7 @@ const publisher = buildPublisherEntity({
 const breadcrumbItems = [
 	{
 		name: i18n(I18nKey.home),
-		url: toAbsoluteUrl("/blog/", siteConfig.site_url) ?? siteConfig.site_url,
+		url: toAbsoluteUrl("/", siteConfig.site_url) ?? siteConfig.site_url,
 	},
 ];
 if (entry.data.category) {
